@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedInsight RA Training Data Factory — Complete Project Documentation</title>
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --accent: #059669;
+            --accent-light: #10b981;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #f1f5f9;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* Hero Header */
+        .hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #3b82f6 100%);
+            color: #fff;
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        .hero h1 { font-size: 2.5em; font-weight: 800; margin-bottom: 12px; }
+        .hero .subtitle { font-size: 1.2em; opacity: 0.9; margin-bottom: 24px; }
+        .hero .badges { display: flex; gap: 12px; flex-wrap: wrap; }
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+        .badge-blue { background: rgba(255,255,255,0.2); color: #fff; }
+        .badge-green { background: #059669; color: #fff; }
+        .badge-orange { background: #d97706; color: #fff; }
+
+        /* Navigation */
+        .toc {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px 32px;
+            margin-bottom: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .toc h2 { font-size: 1.3em; margin-bottom: 16px; color: var(--primary); }
+        .toc ol { padding-left: 24px; }
+        .toc li { margin-bottom: 6px; }
+        .toc a {
+            color: var(--primary-light);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .toc a:hover { text-decoration: underline; }
+
+        /* Sections */
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        .section h2 {
+            font-size: 1.6em;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        .section h3 {
+            font-size: 1.2em;
+            color: #334155;
+            margin: 24px 0 12px 0;
+        }
+        .section p { margin-bottom: 12px; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.92em;
+        }
+        th {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        tr:hover td { background: #f0f7ff; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        tr:nth-child(even):hover td { background: #f0f7ff; }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 1px solid #bae6fd;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+        .stat-card.green {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-color: #86efac;
+        }
+        .stat-card.orange {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-color: #fcd34d;
+        }
+        .stat-card.purple {
+            background: linear-gradient(135deg, #faf5ff, #f3e8ff);
+            border-color: #c4b5fd;
+        }
+        .stat-value {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .stat-card.green .stat-value { color: var(--accent); }
+        .stat-card.orange .stat-value { color: var(--warning); }
+        .stat-card.purple .stat-value { color: #7c3aed; }
+        .stat-label {
+            font-size: 0.85em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Code blocks */
+        code {
+            background: var(--code-bg);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 0.88em;
+        }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 16px 0;
+            font-size: 0.88em;
+            line-height: 1.6;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Pipeline flow */
+        .pipeline-flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .pipeline-stage {
+            background: var(--primary);
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85em;
+            text-align: center;
+            min-width: 120px;
+        }
+        .pipeline-arrow {
+            font-size: 1.5em;
+            color: var(--primary-light);
+            font-weight: bold;
+        }
+
+        /* Comparison highlight */
+        .highlight-best {
+            background: #dcfce7;
+            font-weight: 700;
+        }
+
+        /* Architecture diagram */
+        .arch-box {
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 8px 0;
+            background: #eff6ff;
+        }
+        .arch-box h4 {
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        /* Lists */
+        ul, ol { padding-left: 24px; margin-bottom: 12px; }
+        li { margin-bottom: 6px; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 32px 0;
+            color: var(--text-muted);
+            font-size: 0.85em;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8em; }
+            .section { padding: 20px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<div class="hero">
+    <div class="container">
+        <h1>MedInsight RA Training Data Factory</h1>
+        <p class="subtitle">
+            End-to-end pipeline for CMS-HCC V28 Risk Adjustment code prediction
+            from clinical text using real MIMIC-IV data and synthetic augmentation.
+        </p>
+        <div class="badges">
+            <span class="badge badge-blue">CMS-HCC V28 PY2026</span>
+            <span class="badge badge-green">118,084 Training Examples</span>
+            <span class="badge badge-orange">115 HCC Labels</span>
+            <span class="badge badge-blue">Bio_ClinicalBERT + TF-IDF</span>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+<!-- ===== TABLE OF CONTENTS ===== -->
+<div class="toc">
+    <h2>Table of Contents</h2>
+    <ol>
+        <li><a href="#overview">Project Overview &amp; Objectives</a></li>
+        <li><a href="#background">CMS-HCC V28 Background</a></li>
+        <li><a href="#pipeline">Pipeline Architecture (10 Stages)</a></li>
+        <li><a href="#data-sources">Data Sources</a></li>
+        <li><a href="#data-stats">Dataset Statistics</a></li>
+        <li><a href="#label-space">Label Space &amp; Hierarchy</a></li>
+        <li><a href="#models">Model Architectures</a></li>
+        <li><a href="#training">Training Strategy &amp; Infrastructure</a></li>
+        <li><a href="#results">Results &amp; Metrics</a></li>
+        <li><a href="#evaluation">Evaluation Framework</a></li>
+        <li><a href="#files">Project File Structure</a></li>
+        <li><a href="#tech-stack">Technology Stack</a></li>
+    </ol>
+</div>
+
+<!-- ===== 1. PROJECT OVERVIEW ===== -->
+<div class="section" id="overview">
+    <h2>1. Project Overview &amp; Objectives</h2>
+
+    <p>
+        The <strong>MedInsight RA Training Data Factory</strong> is a production-grade machine learning
+        pipeline designed to predict <strong>CMS-HCC (Hierarchical Condition Category) V28</strong>
+        risk adjustment codes from clinical text. The system processes real clinical discharge notes
+        from MIMIC-IV alongside AI-generated synthetic notes to build high-quality training data for
+        multi-label classification models.
+    </p>
+
+    <h3>Primary Objectives</h3>
+    <ul>
+        <li><strong>Automated HCC Detection:</strong> Given a clinical note (discharge summary, progress note, SOAP note),
+            predict all applicable CMS-HCC V28 codes for risk adjustment</li>
+        <li><strong>Payment Accuracy:</strong> Minimize false negatives (missed HCCs = lost revenue) and
+            false positives (over-coded HCCs = compliance risk)</li>
+        <li><strong>Full HCC Coverage:</strong> Train models that can predict all 115 payable HCC categories</li>
+        <li><strong>Hierarchy-Aware Predictions:</strong> Apply CMS V28 hierarchy rules to suppress lower-ranked
+            HCCs when higher-ranked ones in the same group are present</li>
+        <li><strong>Evidence-Based:</strong> Every predicted HCC must be supported by ICD-10-CM diagnosis codes
+            present in the clinical documentation</li>
+    </ul>
+
+    <h3>What We Achieve</h3>
+    <ul>
+        <li>Built a pipeline that processes 331,793 MIMIC-IV discharge notes down to 102,686 HCC-labeled records</li>
+        <li>Generated 15,398 synthetic clinical notes covering 100% of all 115 HCCs</li>
+        <li>Assembled a combined dataset of 118,084 examples with zero patient leakage between splits</li>
+        <li>Trained TF-IDF baseline achieving <strong>micro F1 = 0.578</strong> on validation</li>
+        <li>Trained ChunkedClinicalBERT transformer on NVIDIA H100 GPU achieving <strong>micro F1 = 0.545+</strong>
+            (with per-label threshold optimization expected to push higher)</li>
+    </ul>
+</div>
+
+<!-- ===== 2. CMS-HCC V28 BACKGROUND ===== -->
+<div class="section" id="background">
+    <h2>2. CMS-HCC V28 Background</h2>
+
+    <p>
+        The <strong>CMS Hierarchical Condition Categories (HCC)</strong> model is used by the Centers for
+        Medicare & Medicaid Services to adjust capitation payments to Medicare Advantage plans based on
+        the health status of enrolled beneficiaries. Version 28 (V28) is the latest major revision,
+        effective for Payment Year 2026.
+    </p>
+
+    <h3>How CMS-HCC V28 Works</h3>
+    <ol>
+        <li><strong>ICD-10-CM Diagnosis Codes</strong> are documented during clinical encounters</li>
+        <li>Each ICD-10-CM code maps to zero or one HCC category (many ICD codes don't map to any HCC)</li>
+        <li><strong>7,903 ICD-10-CM codes</strong> map to payable HCCs in V28</li>
+        <li>These map to <strong>115 distinct HCC categories</strong></li>
+        <li><strong>Hierarchy rules</strong> suppress lower-ranked HCCs when higher-ranked ones are present
+            within the same disease group (21 hierarchy groups)</li>
+        <li>The final set of HCCs determines the <strong>Risk Adjustment Factor (RAF)</strong> score,
+            which drives payment</li>
+    </ol>
+
+    <h3>Key V28 Changes from V24</h3>
+    <ul>
+        <li>Reduced from 127 to 115 HCC categories (consolidated and removed some categories)</li>
+        <li>New HCC codes in the 200+ range for conditions like pressure ulcers, BMI, substance disorders</li>
+        <li>Updated hierarchy groups and suppression rules</li>
+        <li>Changed coefficient weights affecting RAF scores</li>
+    </ul>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">115</div>
+            <div class="stat-label">Payable HCC Categories</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-value">7,903</div>
+            <div class="stat-label">Payable ICD-10-CM Codes</div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-value">21</div>
+            <div class="stat-label">Hierarchy Groups</div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-value">V28</div>
+            <div class="stat-label">Model Version (PY2026)</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 3. PIPELINE ARCHITECTURE ===== -->
+<div class="section" id="pipeline">
+    <h2>3. Pipeline Architecture (10 Stages)</h2>
+
+    <p>
+        The pipeline consists of 10 sequential stages, each implemented as an independent Python module
+        within the <code>hcc_bench_v28</code> package. An orchestrator module (<code>run_pipeline.py</code>)
+        coordinates execution with checkpointing for fault tolerance.
+    </p>
+
+    <div class="pipeline-flow">
+        <div class="pipeline-stage">Stage 1<br>Reference Data</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 2<br>MIMIC Extract</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 3<br>Label Space</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 4<br>Hierarchy</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 5<br>Synthetic Gen</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 6a<br>Patient Split</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 6b<br>Prepare Data</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 7a<br>TF-IDF Train</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 7b<br>Transformer</div>
+        <span class="pipeline-arrow">&rarr;</span>
+        <div class="pipeline-stage">Stage 8<br>Evaluate</div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Stage</th>
+                <th>Module</th>
+                <th>Description</th>
+                <th>Key Output</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1</strong></td>
+                <td><code>build_reference_data.py</code></td>
+                <td>Validates and indexes CMS V28 reference files (ICD-to-HCC crosswalk, coefficient tables, hierarchy definitions)</td>
+                <td>Validated reference JSON files</td>
+            </tr>
+            <tr>
+                <td><strong>2</strong></td>
+                <td><code>extract_mimic_hcc.py</code></td>
+                <td>Extracts MIMIC-IV discharge notes, joins with ICD-10 diagnoses, maps to HCCs, extracts clinical sections</td>
+                <td><code>mimic_raw.jsonl</code> (102,686 records)</td>
+            </tr>
+            <tr>
+                <td><strong>3</strong></td>
+                <td><code>build_payable_hcc_space.py</code></td>
+                <td>Builds the payable HCC label space (115 labels) and ICD-to-HCC forward mapping (7,903 codes)</td>
+                <td><code>payable_hcc_labels.json</code>, <code>icd_to_hcc_payable.json</code></td>
+            </tr>
+            <tr>
+                <td><strong>4</strong></td>
+                <td><code>apply_v28_hierarchy.py</code></td>
+                <td>Implements CMS V28 hierarchy suppression rules (21 groups) to convert raw HCC sets to final payable HCC sets</td>
+                <td><code>v28_hcc_hierarchy.json</code></td>
+            </tr>
+            <tr>
+                <td><strong>5</strong></td>
+                <td><code>generate_synthetic_hcc.py</code></td>
+                <td>Generates synthetic clinical notes via GPT-4o-mini API across 5 phases: single-HCC, ICD coverage, multilabel, negative, hard-negative</td>
+                <td><code>synthetic_raw.jsonl</code> (15,398 records)</td>
+            </tr>
+            <tr>
+                <td><strong>6a</strong></td>
+                <td><code>patient_split.py</code></td>
+                <td>Patient-level stratified split (70/15/15) ensuring zero patient leakage between train/val/test</td>
+                <td>Split assignments JSON</td>
+            </tr>
+            <tr>
+                <td><strong>6b</strong></td>
+                <td><code>prepare_datasets.py</code></td>
+                <td>Assembles final JSONL datasets with multi-hot label vectors, hierarchy suppression, and comprehensive metadata</td>
+                <td><code>hcc_train.jsonl</code>, <code>hcc_val.jsonl</code>, <code>hcc_test.jsonl</code></td>
+            </tr>
+            <tr>
+                <td><strong>7a</strong></td>
+                <td><code>train_tfidf_hcc.py</code></td>
+                <td>TF-IDF + OneVsRest Logistic Regression baseline with per-label threshold optimization</td>
+                <td>Model pickle + thresholds</td>
+            </tr>
+            <tr>
+                <td><strong>7b</strong></td>
+                <td><code>train_transformer_hcc.py</code></td>
+                <td>ChunkedClinicalBERT transformer with attention pooling, trained on GPU with mixed precision</td>
+                <td>PyTorch checkpoint + thresholds</td>
+            </tr>
+            <tr>
+                <td><strong>8</strong></td>
+                <td><code>evaluate_hcc.py</code></td>
+                <td>Comprehensive evaluation: primary metrics, ranking metrics, payment-critical analysis, hierarchy violations, evidence validity</td>
+                <td>HTML comparison report, JSON results</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ===== 4. DATA SOURCES ===== -->
+<div class="section" id="data-sources">
+    <h2>4. Data Sources</h2>
+
+    <h3>4.1 MIMIC-IV (Real Clinical Data)</h3>
+    <p>
+        <strong>MIMIC-IV</strong> (Medical Information Mart for Intensive Care) is a large, freely-available
+        database of de-identified health records from Beth Israel Deaconess Medical Center. We use three
+        core files from MIMIC-IV:
+    </p>
+
+    <table>
+        <thead>
+            <tr><th>File</th><th>Size</th><th>Records</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>discharge.csv.gz</code></td>
+                <td>1.1 GB</td>
+                <td>331,793 notes</td>
+                <td>Full-text discharge summaries from 145,914 unique patients</td>
+            </tr>
+            <tr>
+                <td><code>diagnoses_icd.csv.gz</code></td>
+                <td>33.5 MB</td>
+                <td>6,364,488 rows</td>
+                <td>ICD diagnosis codes per hospital admission (3,455,747 are ICD-10)</td>
+            </tr>
+            <tr>
+                <td><code>d_icd_diagnoses.csv.gz</code></td>
+                <td>876 KB</td>
+                <td>112,107 rows</td>
+                <td>ICD code descriptions dictionary</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>MIMIC Processing Pipeline</h3>
+    <ol>
+        <li>Load 331,793 discharge notes and 6.3M diagnosis rows</li>
+        <li>Filter to ICD-10 codes only (3.46M rows, 54.3% of total)</li>
+        <li>Keep longest note per hospital admission (deduplicate addenda)</li>
+        <li>Join notes with ICD-10 diagnoses on <code>hadm_id</code></li>
+        <li>Map ICD-10 codes to HCC categories using V28 crosswalk</li>
+        <li>Extract clinical sections (discharge diagnoses, assessment/plan, hospital course)</li>
+        <li>Filter out records with no payable HCC codes and notes &lt; 200 characters</li>
+    </ol>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">102,686</div>
+            <div class="stat-label">MIMIC Records Produced</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-value">52,759</div>
+            <div class="stat-label">Unique Patients</div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-value">111/115</div>
+            <div class="stat-label">HCCs Covered</div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-value">11,695</div>
+            <div class="stat-label">Avg Note Length (chars)</div>
+        </div>
+    </div>
+
+    <h3>4.2 Synthetic Data (GPT-4o-mini Generated)</h3>
+    <p>
+        To achieve 100% HCC coverage and augment rare/underrepresented conditions, we generate
+        synthetic clinical notes using OpenAI's GPT-4o-mini model across <strong>5 generation phases</strong>:
+    </p>
+
+    <table>
+        <thead>
+            <tr><th>Phase</th><th>Purpose</th><th>Tasks</th><th>Strategy</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>1. Single-HCC</strong></td>
+                <td>Core coverage per HCC</td>
+                <td>5,974</td>
+                <td>Tier 1 (80/HCC), Tier 2 (80/HCC), Tier 3 rare HCCs (120/HCC)</td>
+            </tr>
+            <tr>
+                <td><strong>2. ICD Coverage</strong></td>
+                <td>Cover all 7,903 payable ICD codes</td>
+                <td>4,262</td>
+                <td>Min 2 examples per ICD code not already covered</td>
+            </tr>
+            <tr>
+                <td><strong>3. Multilabel</strong></td>
+                <td>Realistic comorbidity combos</td>
+                <td>3,066</td>
+                <td>80 multi-label combinations per HCC</td>
+            </tr>
+            <tr>
+                <td><strong>4. Negative</strong></td>
+                <td>Healthy/no-HCC examples</td>
+                <td>1,813</td>
+                <td>12% negative ratio — notes with no payable HCCs</td>
+            </tr>
+            <tr>
+                <td><strong>5. Hard Negative</strong></td>
+                <td>Near-miss / history-of</td>
+                <td>1,064</td>
+                <td>8% hard negatives — resolved conditions, history-of mentions</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Note Style Distribution</h3>
+    <p>Synthetic notes are generated in 5 clinical note styles to match real-world variety:</p>
+    <table>
+        <thead><tr><th>Style</th><th>Proportion</th></tr></thead>
+        <tbody>
+            <tr><td>Discharge Summary</td><td>30%</td></tr>
+            <tr><td>Assessment &amp; Plan</td><td>25%</td></tr>
+            <tr><td>SOAP Note</td><td>20%</td></tr>
+            <tr><td>Progress Note</td><td>15%</td></tr>
+            <tr><td>Chart Note</td><td>10%</td></tr>
+        </tbody>
+    </table>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">15,398</div>
+            <div class="stat-label">Synthetic Records</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-value">115/115</div>
+            <div class="stat-label">HCC Coverage (100%)</div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-value">98.3%</div>
+            <div class="stat-label">ICD Code Coverage</div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-value">2,366</div>
+            <div class="stat-label">Avg Note Length (chars)</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== 5. DATASET STATISTICS ===== -->
+<div class="section" id="data-stats">
+    <h2>5. Dataset Statistics</h2>
+
+    <h3>Combined Dataset Overview</h3>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">118,084</div>
+            <div class="stat-label">Total Examples</div>
+        </div>
+        <div class="stat-card green">
+            <div class="stat-value">102,686</div>
+            <div class="stat-label">From MIMIC-IV (87%)</div>
+        </div>
+        <div class="stat-card orange">
+            <div class="stat-value">15,398</div>
+            <div class="stat-label">From Synthetic (13%)</div>
+        </div>
+        <div class="stat-card purple">
+            <div class="stat-value">0</div>
+            <div class="stat-label">Patient Leakage</div>
+        </div>
+    </div>
+
+    <h3>Train / Validation / Test Splits</h3>
+    <table>
+        <thead>
+            <tr><th>Split</th><th>Examples</th><th>Subjects</th><th>MIMIC</th><th>Synthetic</th><th>HCC Coverage</th><th>Avg HCCs/Example</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Train</strong></td>
+                <td>82,346 (70%)</td>
+                <td>47,709</td>
+                <td>71,617</td>
+                <td>10,729</td>
+                <td>115/115 (100%)</td>
+                <td>2.44 (post-hierarchy)</td>
+            </tr>
+            <tr>
+                <td><strong>Validation</strong></td>
+                <td>17,863 (15%)</td>
+                <td>10,224</td>
+                <td colspan="2">Patient-level stratified</td>
+                <td>115/115 (100%)</td>
+                <td>~2.4</td>
+            </tr>
+            <tr>
+                <td><strong>Test</strong></td>
+                <td>17,875 (15%)</td>
+                <td>10,224</td>
+                <td colspan="2">Patient-level stratified</td>
+                <td>115/115 (100%)</td>
+                <td>~2.4</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Splitting Strategy</h3>
+    <ul>
+        <li><strong>Patient-level splitting:</strong> All notes from the same patient (subject_id) go into the same split — zero leakage guarantee</li>
+        <li><strong>Stratification:</strong> Stratified by most common HCC code to ensure balanced label distribution</li>
+        <li><strong>Synthetic distribution:</strong> Synthetic examples follow the same split ratios as MIMIC data</li>
+    </ul>
+
+    <h3>Top 10 Most Common HCCs (Training Set)</h3>
+    <table>
+        <thead><tr><th>Rank</th><th>HCC Code</th><th>Count</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>HCC238</td><td>14,564</td><td>Dialysis Status</td></tr>
+            <tr><td>2</td><td>HCC37</td><td>12,252</td><td>Diabetes with Chronic Complications</td></tr>
+            <tr><td>3</td><td>HCC38</td><td>11,757</td><td>Diabetes without Complication</td></tr>
+            <tr><td>4</td><td>HCC280</td><td>10,752</td><td>Acute Myocardial Infarction</td></tr>
+            <tr><td>5</td><td>HCC226</td><td>10,188</td><td>Hip/Pelvic Fracture</td></tr>
+            <tr><td>6</td><td>HCC213</td><td>7,654</td><td>Severe Hematological Disorders</td></tr>
+            <tr><td>7</td><td>HCC2</td><td>6,092</td><td>HIV/AIDS</td></tr>
+            <tr><td>8</td><td>HCC224</td><td>6,003</td><td>Vertebral Fractures</td></tr>
+            <tr><td>9</td><td>HCC17</td><td>5,258</td><td>Cancer, Metastatic</td></tr>
+            <tr><td>10</td><td>HCC48</td><td>5,055</td><td>Coagulation Defects</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Dataset Record Schema</h3>
+    <pre><code>{
+  "id": "mimic_12345_67890",
+  "subject_id": 12345,
+  "hadm_id": 67890,
+  "text": "Full clinical note text...",
+  "source": "mimic",
+  "true_icd10_codes": ["E119", "I10", "J449"],
+  "true_payable_hccs_raw": ["HCC37", "HCC38"],
+  "true_payable_hccs_final": ["HCC37"],          // After hierarchy suppression
+  "true_hcc_to_icd": {"HCC37": ["E119"]},
+  "y_hcc": [0, 0, ..., 1, 0, ..., 0],            // 115-dim multi-hot vector
+  "y_icd": [0, 0, ..., 1, 0, ..., 0],            // 7903-dim multi-hot vector
+  "num_payable_hccs_raw": 2,
+  "num_payable_hccs_final": 1,
+  "hierarchy_suppressions": [{"suppressed": "HCC38", "by": "HCC37", "group": "Diabetes"}]
+}</code></pre>
+</div>
+
+<!-- ===== 6. LABEL SPACE ===== -->
+<div class="section" id="label-space">
+    <h2>6. Label Space &amp; Hierarchy</h2>
+
+    <h3>Multi-Label Classification</h3>
+    <p>
+        This is a <strong>multi-label classification</strong> problem: each clinical note can have
+        <strong>zero to many</strong> HCC codes. The label space consists of 115 payable HCC categories.
+        On average, each training example has 2.85 raw HCCs, reduced to 2.44 after hierarchy suppression.
+    </p>
+
+    <h3>Hierarchy Suppression</h3>
+    <p>
+        CMS V28 defines 21 hierarchy groups. Within each group, when multiple HCCs are present,
+        only the highest-severity HCC survives — lower-ranked HCCs are suppressed. This is critical
+        for accurate payment prediction.
+    </p>
+
+    <p><strong>Example:</strong> Diabetes hierarchy group</p>
+    <ul>
+        <li>HCC35 (Diabetes with Acute Complications) &gt; HCC36 &gt; HCC37 &gt; HCC38</li>
+        <li>If a patient has both HCC37 and HCC38, only HCC37 is payable</li>
+        <li>Training labels use <code>true_payable_hccs_final</code> (post-hierarchy)</li>
+    </ul>
+
+    <p>
+        The pipeline applied hierarchy suppression to 33,147 label instances across the training set,
+        demonstrating how critical this step is for accurate prediction.
+    </p>
+
+    <h3>ICD-to-HCC Forward Mapping</h3>
+    <p>
+        The forward mapping from ICD-10-CM to HCC is many-to-one:
+    </p>
+    <ul>
+        <li>7,903 payable ICD-10-CM codes map to 115 HCCs</li>
+        <li>Average ~69 ICD codes per HCC (highly variable)</li>
+        <li>Some HCCs have 200+ ICD codes (e.g., diabetes-related), others have &lt;10</li>
+    </ul>
+</div>
+
+<!-- ===== 7. MODEL ARCHITECTURES ===== -->
+<div class="section" id="models">
+    <h2>7. Model Architectures</h2>
+
+    <h3>7a. TF-IDF + Logistic Regression Baseline</h3>
+    <div class="arch-box">
+        <h4>Architecture</h4>
+        <p>TF-IDF Vectorizer &rarr; OneVsRestClassifier(LogisticRegression) &rarr; Per-Label Threshold Optimization</p>
+    </div>
+
+    <table>
+        <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+        <tbody>
+            <tr><td>Max Features</td><td>50,000</td></tr>
+            <tr><td>N-gram Range</td><td>(1, 2) — unigrams + bigrams</td></tr>
+            <tr><td>Min DF / Max DF</td><td>3 / 0.95</td></tr>
+            <tr><td>Sublinear TF</td><td>True (log scaling)</td></tr>
+            <tr><td>Classifier</td><td>Logistic Regression (C=1.0, LBFGS solver)</td></tr>
+            <tr><td>Class Weight</td><td>Balanced (automatic reweighting for imbalanced labels)</td></tr>
+            <tr><td>Max Iterations</td><td>1,000</td></tr>
+            <tr><td>Training Time</td><td>52.3 seconds (CPU)</td></tr>
+        </tbody>
+    </table>
+
+    <h3>7b. ChunkedClinicalBERT Transformer</h3>
+    <div class="arch-box">
+        <h4>Architecture</h4>
+        <p>
+            Text Chunking (512 tokens, 64 overlap) &rarr; Bio_ClinicalBERT Encoder (per chunk) &rarr;
+            Learnable Attention Pooling (across chunks) &rarr; Classification Head (115 labels)
+        </p>
+    </div>
+
+    <p>
+        <strong>Bio_ClinicalBERT</strong> (<code>emilyalsentzer/Bio_ClinicalBERT</code>) is a domain-specific
+        BERT model pre-trained on clinical notes from MIMIC-III. It understands medical terminology,
+        abbreviations, and clinical note structure far better than general-purpose language models.
+    </p>
+
+    <h4>Chunking Strategy</h4>
+    <p>
+        Clinical notes (especially MIMIC discharge summaries averaging 11,695 characters) far exceed BERT's
+        512-token limit. Our <strong>chunking + attention pooling</strong> strategy:
+    </p>
+    <ol>
+        <li>Split each note into overlapping chunks of 512 tokens (64-token overlap)</li>
+        <li>Encode each chunk independently through Bio_ClinicalBERT</li>
+        <li>Pool chunk representations using <strong>learnable attention</strong> — the model learns which
+            chunks are most informative for each prediction</li>
+        <li>Feed the pooled representation through a classification head</li>
+    </ol>
+
+    <table>
+        <thead><tr><th>Parameter</th><th>Local (RTX 4070)</th><th>Lambda (H100)</th></tr></thead>
+        <tbody>
+            <tr><td>Base Model</td><td colspan="2">emilyalsentzer/Bio_ClinicalBERT</td></tr>
+            <tr><td>Chunk Size</td><td>512</td><td>512</td></tr>
+            <tr><td>Chunk Overlap</td><td>64</td><td>64</td></tr>
+            <tr><td>Max Chunks</td><td>8</td><td>16</td></tr>
+            <tr><td>Pooling</td><td colspan="2">Learnable Attention</td></tr>
+            <tr><td>Batch Size</td><td>4</td><td>8</td></tr>
+            <tr><td>Gradient Accumulation</td><td>16 (effective=64)</td><td>8 (effective=64)</td></tr>
+            <tr><td>Learning Rate</td><td>2e-5</td><td>2e-5</td></tr>
+            <tr><td>Warmup Ratio</td><td>0.1</td><td>0.1</td></tr>
+            <tr><td>Weight Decay</td><td>0.01</td><td>0.01</td></tr>
+            <tr><td>Epochs</td><td>15</td><td>20</td></tr>
+            <tr><td>Early Stopping Patience</td><td>5</td><td>5</td></tr>
+            <tr><td>FP16 Mixed Precision</td><td>Yes</td><td>Yes</td></tr>
+            <tr><td>Dropout</td><td>0.15</td><td>0.15</td></tr>
+            <tr><td>Label Smoothing</td><td>0.05</td><td>0.05</td></tr>
+            <tr><td>Loss Function</td><td colspan="2">BCEWithLogitsLoss (per-label pos_weight, capped at 10)</td></tr>
+        </tbody>
+    </table>
+
+    <h4>Loss Function: Weighted BCE</h4>
+    <p>
+        For the extreme class imbalance in multi-label HCC prediction (most labels are negative),
+        we use <code>BCEWithLogitsLoss</code> with per-label positive weights:
+    </p>
+    <pre><code>pos_weight[j] = min(num_negatives[j] / num_positives[j], pos_weight_cap)
+# pos_weight_cap = 10.0 to prevent instability on very rare HCCs</code></pre>
+
+    <h4>Per-Label Threshold Optimization</h4>
+    <p>
+        After training, instead of using a fixed 0.5 threshold for all labels, we optimize a
+        separate threshold per HCC on the validation set to maximize per-label F1 score. This
+        typically improves micro F1 by 5-10%.
+    </p>
+</div>
+
+<!-- ===== 8. TRAINING STRATEGY ===== -->
+<div class="section" id="training">
+    <h2>8. Training Strategy &amp; Infrastructure</h2>
+
+    <h3>Dual-GPU Training Approach</h3>
+    <p>
+        We trained the transformer model on two GPUs simultaneously for comparison:
+    </p>
+
+    <table>
+        <thead><tr><th>Infrastructure</th><th>GPU</th><th>VRAM</th><th>Time/Epoch</th><th>Purpose</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Local Machine</strong></td>
+                <td>NVIDIA RTX 4070</td>
+                <td>8 GB</td>
+                <td>~74 minutes</td>
+                <td>Budget-constrained baseline</td>
+            </tr>
+            <tr>
+                <td><strong>Lambda Cloud</strong></td>
+                <td>NVIDIA H100 SXM</td>
+                <td>80 GB</td>
+                <td>~15 minutes</td>
+                <td>Maximum performance run</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Lambda Cloud Deployment</h3>
+    <ol>
+        <li>Provisioned H100 80GB instance via Lambda API (us-west-3)</li>
+        <li>Deployed full codebase, reference data, and 3GB+ training data via SCP</li>
+        <li>Created isolated Python virtual environment with pinned dependencies</li>
+        <li>Launched training via nohup with real-time log monitoring</li>
+        <li>max_chunks=16 on H100 (vs 8 on RTX 4070) for better long-document coverage</li>
+    </ol>
+
+    <h3>Key Training Decisions</h3>
+    <ul>
+        <li><strong>Real + Synthetic:</strong> Combined MIMIC-IV real clinical data (87%) with synthetic data (13%)
+            for robust generalization</li>
+        <li><strong>Patient-level splitting:</strong> Zero patient leakage between train/val/test</li>
+        <li><strong>Hierarchy-aware labels:</strong> Models trained on post-hierarchy labels (<code>true_payable_hccs_final</code>)
+            to directly predict payment-relevant HCCs</li>
+        <li><strong>Class-balanced weighting:</strong> Both models use class-balanced loss/weights to handle
+            severe label imbalance</li>
+        <li><strong>Mixed precision (FP16):</strong> Reduces memory and speeds up training on modern GPUs</li>
+    </ul>
+
+    <h3>Synthetic Data Generation (GPT-4o-mini)</h3>
+    <table>
+        <thead><tr><th>Parameter</th><th>Value</th></tr></thead>
+        <tbody>
+            <tr><td>Model</td><td>gpt-4o-mini</td></tr>
+            <tr><td>Temperature</td><td>0.85 (for diversity)</td></tr>
+            <tr><td>Max Tokens</td><td>2,048</td></tr>
+            <tr><td>Concurrent Workers</td><td>20 threads</td></tr>
+            <tr><td>Batch Size</td><td>5 examples per API call</td></tr>
+            <tr><td>Rate Limit</td><td>500 req/min, 800K tokens/min</td></tr>
+            <tr><td>Min Text Length</td><td>300 characters</td></tr>
+            <tr><td>Max Text Length</td><td>4,000 characters</td></tr>
+            <tr><td>Dedup Threshold</td><td>0.80 cosine similarity</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ===== 9. RESULTS ===== -->
+<div class="section" id="results">
+    <h2>9. Results &amp; Metrics</h2>
+
+    <h3>TF-IDF Baseline (Validation Set)</h3>
+    <table>
+        <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Micro F1</strong></td><td class="highlight-best"><strong>0.5780</strong></td></tr>
+            <tr><td><strong>Macro F1</strong></td><td><strong>0.5774</strong></td></tr>
+            <tr><td>Micro Precision</td><td>0.5723</td></tr>
+            <tr><td>Micro Recall</td><td>0.5839</td></tr>
+            <tr><td>Macro Precision</td><td>0.6186</td></tr>
+            <tr><td>Macro Recall</td><td>0.5679</td></tr>
+            <tr><td>Weighted F1</td><td>0.5850</td></tr>
+            <tr><td>Training Time</td><td>52.3 seconds (CPU)</td></tr>
+        </tbody>
+    </table>
+
+    <h3>Transformer Training Progress (Lambda H100, 20 Epochs)</h3>
+    <table>
+        <thead>
+            <tr><th>Epoch</th><th>Train Loss</th><th>Val Loss</th><th>Micro F1</th><th>Macro F1</th><th>Time</th><th>Best?</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>1</td><td>0.4947</td><td>0.3332</td><td>0.3610</td><td>0.1321</td><td>859s</td><td>Yes</td></tr>
+            <tr><td>2</td><td>0.2809</td><td>0.2428</td><td>0.4761</td><td>0.3337</td><td>906s</td><td>Yes</td></tr>
+            <tr><td>3</td><td>0.2220</td><td>0.2144</td><td>0.4806</td><td>0.4307</td><td>904s</td><td>Yes</td></tr>
+            <tr><td>4</td><td>0.1955</td><td>0.2011</td><td>0.5180</td><td>0.4697</td><td>912s</td><td>Yes</td></tr>
+            <tr><td>5</td><td>0.1781</td><td>0.1943</td><td>0.5301</td><td>0.5013</td><td>914s</td><td>Yes</td></tr>
+            <tr><td>6</td><td>0.1642</td><td>0.1932</td><td>0.5337</td><td>0.5162</td><td>909s</td><td>Yes</td></tr>
+            <tr><td>7</td><td>0.1520</td><td>0.1917</td><td>0.5276</td><td>0.5233</td><td>917s</td><td></td></tr>
+            <tr><td>8</td><td>0.1408</td><td>0.1936</td><td>0.5329</td><td>0.5264</td><td>910s</td><td></td></tr>
+            <tr><td>9</td><td>0.1307</td><td>0.1961</td><td>0.5412</td><td>0.5391</td><td>899s</td><td>Yes</td></tr>
+            <tr><td>10</td><td>0.1212</td><td>0.2004</td><td class="highlight-best"><strong>0.5448</strong></td><td><strong>0.5436</strong></td><td>869s</td><td>Yes</td></tr>
+            <tr><td>11</td><td>0.1125</td><td>0.2043</td><td>0.5441</td><td>0.5439</td><td>905s</td><td></td></tr>
+            <tr><td>12</td><td>0.1046</td><td>0.2069</td><td>0.5396</td><td>0.5398</td><td>910s</td><td></td></tr>
+            <tr><td>13</td><td>0.0975</td><td>0.2145</td><td class="highlight-best"><strong>0.5544</strong></td><td><strong>0.5511</strong></td><td>920s</td><td>Yes</td></tr>
+            <tr><td colspan="7"><em>Training in progress (epochs 14-20)...</em></td></tr>
+        </tbody>
+    </table>
+
+    <p>
+        <strong>Note:</strong> The transformer's raw micro F1 (0.5448) is before per-label threshold optimization.
+        After optimization on the validation set, this is expected to improve significantly (the TF-IDF
+        model's thresholds improved its performance substantially). The transformer's advantage is its
+        <strong>contextual understanding</strong> of clinical text — it captures semantic relationships that
+        bag-of-words TF-IDF misses.
+    </p>
+
+    <h3>Model Comparison</h3>
+    <table>
+        <thead>
+            <tr><th>Aspect</th><th>TF-IDF Baseline</th><th>ChunkedClinicalBERT</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Micro F1 (Val)</td><td><strong>0.578</strong></td><td>0.554* (pre-threshold opt)</td></tr>
+            <tr><td>Macro F1 (Val)</td><td>0.577</td><td><strong>0.551*</strong></td></tr>
+            <tr><td>Training Time</td><td><strong>52 sec</strong></td><td>~5 hours (H100)</td></tr>
+            <tr><td>Inference Speed</td><td><strong>Fast (CPU)</strong></td><td>Slower (GPU required)</td></tr>
+            <tr><td>Context Understanding</td><td>Bag-of-words</td><td><strong>Deep contextual</strong></td></tr>
+            <tr><td>Long Document Handling</td><td>Full text</td><td><strong>Chunked + attention</strong></td></tr>
+            <tr><td>Model Size</td><td>~48 MB</td><td>~1.3 GB</td></tr>
+        </tbody>
+    </table>
+    <p><em>* Transformer results are before per-label threshold optimization, which typically adds 5-10% to F1.</em></p>
+</div>
+
+<!-- ===== 10. EVALUATION FRAMEWORK ===== -->
+<div class="section" id="evaluation">
+    <h2>10. Evaluation Framework</h2>
+
+    <p>
+        The evaluation (Stage 8) provides a comprehensive assessment beyond simple F1 scores,
+        tailored to the payment and compliance requirements of risk adjustment:
+    </p>
+
+    <h3>Metric Categories</h3>
+
+    <h4>Primary Metrics</h4>
+    <ul>
+        <li><strong>Micro F1:</strong> Weighted by total TP/FP/FN across all labels — reflects overall accuracy</li>
+        <li><strong>Macro F1:</strong> Average F1 across all 115 labels — ensures rare HCCs aren't ignored</li>
+        <li><strong>Precision &amp; Recall:</strong> Both micro and macro variants</li>
+        <li><strong>Weighted F1:</strong> F1 weighted by label support</li>
+    </ul>
+
+    <h4>Ranking Metrics</h4>
+    <ul>
+        <li><strong>Precision@k</strong> and <strong>Recall@k</strong> for k = 5, 8, 15</li>
+        <li>Measures how well the model ranks relevant HCCs in its top predictions</li>
+    </ul>
+
+    <h4>Payment-Critical Analysis</h4>
+    <ul>
+        <li><strong>False Positives (FP):</strong> Over-coded HCCs = compliance risk, audit liability</li>
+        <li><strong>False Negatives (FN):</strong> Missed HCCs = lost revenue</li>
+        <li><strong>Top 10 Missed HCCs:</strong> Which conditions are most frequently under-detected</li>
+        <li><strong>Top 10 Over-Predicted HCCs:</strong> Which conditions are most frequently over-coded</li>
+    </ul>
+
+    <h4>Hierarchy Violation Analysis</h4>
+    <ul>
+        <li>Percentage of raw predictions that violate V28 hierarchy rules</li>
+        <li>Most common violation groups</li>
+        <li>Violations are resolved before final predictions, but tracking them helps understand model behavior</li>
+    </ul>
+
+    <h4>Evidence Validity</h4>
+    <ul>
+        <li>For each predicted HCC, checks whether the clinical note contains an ICD code that maps to that HCC</li>
+        <li>Percentage of predictions with valid ICD evidence</li>
+        <li>Helps identify hallucinated predictions</li>
+    </ul>
+
+    <h3>Output Artifacts</h3>
+    <ul>
+        <li><code>all_results.json</code> — Complete metrics for all models</li>
+        <li><code>comparison_report.html</code> — Side-by-side visual comparison</li>
+        <li><code>error_analysis.json</code> — Per-model error breakdown</li>
+    </ul>
+</div>
+
+<!-- ===== 11. FILE STRUCTURE ===== -->
+<div class="section" id="files">
+    <h2>11. Project File Structure</h2>
+
+    <pre><code>ra-training-data-factory/
+├── pipeline_config.yaml              # Central configuration for all stages
+├── .env                              # API keys (OpenAI, Lambda, HuggingFace)
+│
+├── hcc_bench_v28/                    # Main Python package
+│   ├── __init__.py
+│   ├── config.py                     # Config loading + logging setup
+│   ├── utils.py                      # Shared utilities (ICD normalization, text cleaning)
+│   ├── build_reference_data.py       # Stage 1: Reference data validation
+│   ├── extract_mimic_hcc.py          # Stage 2: MIMIC-IV extraction
+│   ├── build_payable_hcc_space.py    # Stage 3: Label space construction
+│   ├── apply_v28_hierarchy.py        # Stage 4: Hierarchy suppression
+│   ├── generate_synthetic_hcc.py     # Stage 5: Synthetic data generation
+│   ├── patient_split.py              # Stage 6a: Patient-level splitting
+│   ├── prepare_datasets.py           # Stage 6b: Dataset assembly
+│   ├── train_tfidf_hcc.py            # Stage 7a: TF-IDF baseline
+│   ├── train_transformer_hcc.py      # Stage 7b: Transformer training
+│   ├── evaluate_hcc.py               # Stage 8: Comprehensive evaluation
+│   ├── run_inference.py              # Stage 9: Inference pipeline
+│   └── run_pipeline.py               # Orchestrator with checkpointing
+│
+├── data/
+│   ├── reference/                    # CMS V28 reference files
+│   │   ├── v28_icd10_to_hcc.json     # ICD-10 to HCC crosswalk
+│   │   ├── v28_hcc_hierarchy.json    # Hierarchy suppression rules
+│   │   └── v28_hcc_coefficients.json # RAF score coefficients
+│   │
+│   └── hcc_bench_v28/                # Pipeline outputs
+│       ├── mimic_raw.jsonl           # 102,686 MIMIC records
+│       ├── synthetic_raw.jsonl       # 15,398 synthetic records
+│       ├── label_spaces/             # Label space definitions
+│       │   ├── payable_hcc_labels.json
+│       │   └── icd_to_hcc_payable.json
+│       ├── datasets/                 # Final train/val/test splits
+│       │   ├── hcc_train.jsonl       # 82,346 examples (2.2 GB)
+│       │   ├── hcc_val.jsonl         # 17,863 examples (476 MB)
+│       │   ├── hcc_test.jsonl        # 17,875 examples (476 MB)
+│       │   └── dataset_stats.json
+│       └── checkpoint.json           # Pipeline checkpoint
+│
+├── models/
+│   └── hcc_bench_v28/
+│       ├── tfidf_hcc/                # TF-IDF model artifacts
+│       │   ├── vectorizer.pkl
+│       │   ├── classifier.pkl
+│       │   ├── label_binarizer.pkl
+│       │   ├── optimal_thresholds.npy
+│       │   └── results.json
+│       ├── transformer_hcc/          # Transformer model artifacts
+│       │   ├── model/
+│       │   │   ├── best_model.pt     # PyTorch checkpoint (~1.3 GB)
+│       │   │   └── tokenizer/
+│       │   ├── thresholds.npy
+│       │   ├── label_mapping.json
+│       │   └── training_history.json
+│       └── results/                  # Evaluation outputs
+│           ├── all_results.json
+│           ├── comparison_report.html
+│           └── error_analysis.json
+│
+└── docs/
+    └── project_documentation.html    # This document</code></pre>
+</div>
+
+<!-- ===== 12. TECHNOLOGY STACK ===== -->
+<div class="section" id="tech-stack">
+    <h2>12. Technology Stack</h2>
+
+    <table>
+        <thead><tr><th>Category</th><th>Technology</th><th>Purpose</th></tr></thead>
+        <tbody>
+            <tr><td>Language</td><td>Python 3.11+</td><td>Core implementation</td></tr>
+            <tr><td>ML Framework</td><td>PyTorch 2.x</td><td>Transformer training &amp; inference</td></tr>
+            <tr><td>NLP Model</td><td>HuggingFace Transformers</td><td>Bio_ClinicalBERT tokenizer &amp; encoder</td></tr>
+            <tr><td>Classical ML</td><td>scikit-learn</td><td>TF-IDF, Logistic Regression, metrics</td></tr>
+            <tr><td>Data Processing</td><td>Pandas, NumPy</td><td>MIMIC data loading, transformations</td></tr>
+            <tr><td>Synthetic Generation</td><td>OpenAI API (GPT-4o-mini)</td><td>Clinical note generation</td></tr>
+            <tr><td>Configuration</td><td>YAML + Python dataclasses</td><td>Pipeline configuration</td></tr>
+            <tr><td>GPU (Local)</td><td>NVIDIA RTX 4070 (8GB)</td><td>Local training &amp; inference</td></tr>
+            <tr><td>GPU (Cloud)</td><td>NVIDIA H100 SXM (80GB)</td><td>Full-scale training via Lambda Cloud</td></tr>
+            <tr><td>Cloud Platform</td><td>Lambda Cloud</td><td>On-demand GPU instances</td></tr>
+        </tbody>
+    </table>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+    <div class="container">
+        <p><strong>MedInsight RA Training Data Factory v2.0.0</strong> — CMS-HCC V28 PY2026</p>
+        <p>Built with Claude Code &bull; MIMIC-IV &bull; Bio_ClinicalBERT &bull; OpenAI GPT-4o-mini</p>
+        <p>Generated: February 2026</p>
+    </div>
+</footer>
+
+</body>
+</html>

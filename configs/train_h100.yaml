@@ -1,0 +1,80 @@
+# ════════════════════════════════════════════════════════
+# HCC Predictor Training Config — Lambda H100 (80GB SXM5)
+# ════════════════════════════════════════════════════════
+
+model:
+  name: "emilyalsentzer/Bio_ClinicalBERT"
+  num_labels: 115
+  chunk_size: 512
+  chunk_overlap: 64
+  max_chunks: 16  # H100 can handle more chunks
+  dropout: 0.15
+
+data:
+  train_path: "data/ra_engine/mimic/train.jsonl"
+  val_path: "data/ra_engine/mimic/val.jsonl"
+  test_path: "data/ra_engine/mimic/test.jsonl"
+  label_mapping_path: "data/reference/v28_hcc_labels.json"
+  text_field: "text"
+  label_field: "hcc_codes"
+
+training:
+  epochs: 15
+  batch_size: 8           # 8 per GPU on H100 80GB
+  gradient_accumulation_steps: 8  # effective batch = 64
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  label_smoothing: 0.05
+  pos_weight_cap: 10.0
+
+  # Precision — H100 supports BF16 natively
+  bf16: true
+  fp16: false
+
+  # Early stopping
+  early_stopping_patience: 5
+  early_stopping_metric: "val_macro_f1"
+
+  # Checkpointing
+  output_dir: "models/ra_engine/hcc_predictor"
+  checkpoint_every_n_epochs: 1
+  save_best_only: true
+  log_every_n_steps: 50
+
+  # Optimizer
+  optimizer: "adamw"
+  scheduler: "cosine_with_warmup"
+  max_grad_norm: 1.0
+
+# ── Evaluation ───────────────────────────────────────────
+evaluation:
+  threshold_tuning: true
+  threshold_range: [0.1, 0.9]
+  threshold_step: 0.05
+  metrics:
+    - "micro_f1"
+    - "macro_f1"
+    - "recall_at_5"
+    - "recall_at_10"
+    - "raf_weighted_recall"
+    - "audit_weighted_precision"
+    - "evidence_validity_rate"
+    - "hierarchy_violation_rate"
+
+# ── Hardware ─────────────────────────────────────────────
+hardware:
+  gpu: "H100_SXM5_80GB"
+  num_gpus: 1
+  dataloader_workers: 4
+  pin_memory: true
+  persistent_workers: true
+
+# ── Logging ──────────────────────────────────────────────
+logging:
+  level: "INFO"
+  log_file: "models/training.log"
+  wandb:
+    enabled: false  # Set to true and configure WANDB_API_KEY
+    project: "ra-engine-hcc"
+    entity: null

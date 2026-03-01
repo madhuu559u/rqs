@@ -1,0 +1,130 @@
+version: "2.0.0"
+model_version: "CMS-HCC-V28-PY2026"
+project: "MedInsight RA Training Data Factory"
+
+# ── Paths ──────────────────────────────────────────
+paths:
+  reference_dir: "data/reference"
+  mimic_dir: "C:/temp"
+  output_dir: "data/hcc_bench_v28"
+  models_dir: "models/hcc_bench_v28"
+  checkpoint_file: "data/hcc_bench_v28/checkpoint.json"
+
+# ── MIMIC-IV (optional — disabled by default) ─────
+mimic:
+  enabled: true
+  discharge_file: "discharge.csv.gz"
+  diagnoses_file: "diagnoses_icd.csv.gz"
+  icd_descriptions_file: "d_icd_diagnoses.csv.gz"
+  icd_version_filter: 10
+  min_note_length: 200
+
+# ── OpenAI Configuration ──────────────────────────
+openai:
+  extraction_model: "gpt-4o"
+  synthetic_model: "gpt-4o-mini"
+  fallback_model: "gpt-4o-mini"
+  temperature_extraction: 0.1
+  temperature_synthetic: 0.85
+  max_tokens_extraction: 4096
+  max_tokens_synthetic: 2048
+  max_retries: 5
+  base_backoff_seconds: 2
+  rate_limit:
+    requests_per_minute: 500
+    tokens_per_minute: 800000
+
+# ── Synthetic Data Generation (SCALED UP — no compromise) ──
+synthetic:
+  enabled: true
+  # Per-HCC allocation — AGGRESSIVE to maximize coverage
+  examples_per_hcc_tier1: 80            # High-frequency HCCs (top 30%)
+  examples_per_hcc_tier2: 80            # Medium-frequency HCCs (middle 40%)
+  examples_per_hcc_tier3: 120           # Rare HCCs (bottom 30%) — boosted heavily
+  multilabel_per_hcc: 80                # Multi-label comorbidity combos per HCC
+  negative_ratio: 0.12                  # 12% negative examples
+  hard_negative_ratio: 0.08            # 8% hard negatives (history-of, resolved, near-miss)
+  max_codes_per_hcc: 200               # Sample MORE ICD codes per HCC for diversity
+  max_workers: 20                       # Concurrent API threads
+  batch_size: 5                         # Examples per API call (lower = better quality)
+  # Note style distribution
+  style_distribution:
+    discharge_summary: 0.30
+    assessment_plan: 0.25
+    soap_note: 0.20
+    progress_note: 0.15
+    chart_note: 0.10
+  # Quality — STRICT minimums
+  min_text_length: 300                  # Minimum 300 chars (was 50!)
+  max_text_length: 4000                 # Allow longer notes
+  target_text_length: 800               # Target ~800 chars for realistic notes
+  dedup_similarity_threshold: 0.80      # Slightly stricter dedup
+  # Full ICD coverage mode
+  full_icd_coverage: true               # Generate at least 1 example per payable ICD code
+  icd_coverage_min_per_code: 2          # Minimum 2 examples per ICD code
+
+# ── Label Space ───────────────────────────────────
+labels:
+  primary: "payable_hcc"
+  secondary: "payable_icd"
+  min_examples_per_label: 20           # Raised: need 20+ per label for quality
+
+# ── Dataset Assembly ──────────────────────────────
+assembly:
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  stratify_by: "most_common_hcc"
+  include_negatives: true
+
+# ── TF-IDF Baseline ──────────────────────────────
+tfidf:
+  text_field: "sections_concat"
+  max_features: 50000
+  ngram_range: [1, 2]
+  min_df: 3
+  max_df: 0.95
+  classifier: "logistic_regression"
+  C: 1.0
+  max_iter: 1000
+  threshold_optimization: true
+  class_weight: "balanced"
+
+# ── Transformer Model (RTX 4070 8GB — optimized) ──
+transformer:
+  model_name: "emilyalsentzer/Bio_ClinicalBERT"
+  strategy: "chunking_pooling"
+  chunk_size: 512
+  chunk_overlap: 64
+  pooling: "attention"                  # Learnable attention > max pooling
+  max_chunks: 8                         # Limit chunks for 8GB VRAM
+  epochs: 15                            # 15 epochs with early stopping
+  batch_size: 4                         # Smaller batch for 8GB GPU
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.1
+  weight_decay: 0.01
+  pos_weight_cap: 10.0
+  gradient_accumulation_steps: 16       # Effective batch = 64
+  fp16: true
+  eval_steps: 500                       # Evaluate every 500 steps
+  save_best_model: true
+  metric_for_best: "micro_f1"
+  patience: 5                           # Early stopping patience
+  label_smoothing: 0.05                 # Slight label smoothing for better generalization
+  dropout: 0.15                         # Slightly higher dropout for synthetic data
+
+# ── Evaluation ────────────────────────────────────
+evaluation:
+  primary_metrics: ["micro_f1", "macro_f1", "precision", "recall"]
+  p_at_k: [5, 8, 15]
+  report_hierarchy_violations: true
+  report_evidence_validity: true
+  report_payment_errors: true
+
+# ── Infrastructure ────────────────────────────────
+infrastructure:
+  device: "auto"
+  num_workers: 0
+  seed: 42
+  log_level: "INFO"

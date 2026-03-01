@@ -1,0 +1,9 @@
+{
+  "model_name": "emilyalsentzer/Bio_ClinicalBERT",
+  "num_labels": 115,
+  "chunk_size": 512,
+  "chunk_overlap": 64,
+  "max_chunks": 8,
+  "dropout": 0.15,
+  "hidden_dim": 768
+}

@@ -1,0 +1,49 @@
+{
+  "id": "80b2a6edbf0c4d6492660aa0a66d66b7",
+  "name": "ra-engine-hcc-training",
+  "ip": "192.222.54.155",
+  "private_ip": "172.28.127.243",
+  "status": "active",
+  "ssh_key_names": [
+    "lambda-cloud"
+  ],
+  "file_system_names": [],
+  "region": {
+    "name": "us-south-3",
+    "description": "Central Texas, USA"
+  },
+  "instance_type": {
+    "name": "gpu_1x_h100_sxm5",
+    "description": "1x H100 (80 GB SXM5)",
+    "gpu_description": "H100 (80 GB SXM5)",
+    "price_cents_per_hour": 378,
+    "specs": {
+      "vcpus": 26,
+      "memory_gib": 225,
+      "storage_gib": 2816,
+      "gpus": 1
+    }
+  },
+  "hostname": "192-222-54-155",
+  "jupyter_token": "8c8951c80ba34fdb95ff06c4207d4bc4",
+  "jupyter_url": "https://bc72291dcbb94d0aad669aeb1a4d1f67-0.lambdaspaces.com/?token=8c8951c80ba34fdb95ff06c4207d4bc4",
+  "is_reserved": false,
+  "actions": {
+    "migrate": {
+      "available": true
+    },
+    "rebuild": {
+      "available": true
+    },
+    "restart": {
+      "available": true
+    },
+    "cold_reboot": {
+      "available": true
+    },
+    "terminate": {
+      "available": true
+    }
+  },
+  "firewall_rulesets": []
+}

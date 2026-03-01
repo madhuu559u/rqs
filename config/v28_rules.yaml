@@ -1,0 +1,63 @@
+# ════════════════════════════════════════════════════════
+# CMS-HCC V28 Rules — Code transitions, hierarchy, payment HCCs
+# ════════════════════════════════════════════════════════
+
+model_version: "V28"
+payment_year: 2026
+blend_ratio: 1.0  # 100% V28, no V24 blending
+
+# Total payment HCCs in V28: 115
+total_payment_hccs: 115
+
+# ── Notable V24 → V28 Changes ─────────────────────────
+# These codes were DROPPED from risk adjustment in V28 transition.
+# They may still be valid ICD-10 codes, but no longer map to a payment HCC.
+dropped_v24_hccs:
+  - description: "HCCs removed or renumbered in V28 transition"
+    notes: "Exact list determined at runtime from CMS mapping comparison"
+
+# ── New V28 HCCs ──────────────────────────────────────
+# HCCs added or restructured in V28
+new_v28_hccs:
+  - description: "New HCCs in V28"
+    notes: "Exact list determined at runtime from CMS mapping files"
+
+# ── HCC Hierarchy Families ────────────────────────────
+# Within each family, higher-severity HCC suppresses lower.
+# Only the most severe HCC in a family counts for RAF.
+# NOTE: Actual hierarchy pairs loaded from CMS files at runtime.
+hierarchy_families:
+  diabetes:
+    description: "Diabetes severity ladder"
+    notes: "HCC 35 > HCC 36 > HCC 37 > HCC 38"
+  heart_failure:
+    description: "Heart failure severity"
+    notes: "HCC 221 > HCC 222 > HCC 223 > HCC 224 > HCC 225 > HCC 226"
+  chronic_lung:
+    description: "Chronic lung disease"
+    notes: "HCC 276 > HCC 277 > HCC 278 > HCC 279 > HCC 280"
+  kidney:
+    description: "Chronic kidney disease"
+    notes: "HCC 326 > HCC 327 > HCC 328 > HCC 329"
+
+# ── Disease Interaction Terms ─────────────────────────
+# Additional RAF value when specific HCC pairs co-occur.
+# Interactions still apply even when one HCC is hierarchy-suppressed.
+interaction_notes:
+  - "CHF + Diabetes interaction"
+  - "CHF + COPD interaction"
+  - "Loaded from CMS interaction file at runtime"
+
+# ── Validation Rules ──────────────────────────────────
+rules:
+  # Every positive example must map to a valid payment HCC
+  positive_must_be_payment_hcc: true
+
+  # Dropped codes only allowed in negative examples with type "dropped_v28"
+  dropped_codes_only_in_negatives: true
+
+  # Every HCC code must be in range of valid payment HCCs
+  validate_hcc_range: true
+
+  # MEAT documentation required for all positive examples
+  meat_required_for_positives: true

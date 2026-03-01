@@ -1,0 +1,10 @@
+{
+  "train_patients": 36931,
+  "val_patients": 7914,
+  "test_patients": 7914,
+  "train_examples": 71581,
+  "val_examples": 15748,
+  "test_examples": 15357,
+  "unique_hccs": 111,
+  "seed": 42
+}

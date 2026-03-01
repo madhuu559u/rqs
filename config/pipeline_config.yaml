@@ -1,0 +1,100 @@
+# ════════════════════════════════════════════════════════
+# MedInsight RA Training Data Factory — Pipeline Configuration
+# CMS-HCC V28, PY2026 (100% V28, no V24 blending)
+# ════════════════════════════════════════════════════════
+
+version: "1.0.0"
+model_version: "CMS-HCC-V28-PY2026"
+
+# ── Paths ──────────────────────────────────────────────
+paths:
+  reference_dir: "data/reference"
+  mimic_dir: "data/mimic"
+  intermediate_dir: "data/intermediate"
+  output_dir: "data/output"
+  checkpoint_file: "data/intermediate/checkpoint.json"
+
+# ── CMS Reference Data ─────────────────────────────────
+cms:
+  # CMS Risk Adjustment model software download page
+  # NOTE: URLs change frequently. See README for manual download fallback.
+  base_url: "https://www.cms.gov/medicare/health-plans/medicareadvtgspecratestats/risk-adjustors"
+  model_software_year: 2026
+  use_hccinfhir_fallback: true
+
+# ── CDC ICD-10-CM ──────────────────────────────────────
+cdc:
+  # CDC ICD-10-CM tabular list
+  base_url: "https://www.cdc.gov/nchs/icd/icd-10-cm"
+  fiscal_year: 2026
+
+# ── HuggingFace ────────────────────────────────────────
+huggingface:
+  datasets:
+    - "awacke1/ICD10-Clinical-Terminology"
+
+# ── MIMIC-IV (optional) ───────────────────────────────
+mimic:
+  enabled: false  # Set to true if MIMIC-IV data is available
+  discharge_file: "discharge.csv"
+  diagnoses_file: "diagnoses_icd.csv"
+  icd_version_filter: 10  # Only use ICD-10 records
+  include_icd9_converted: true  # Also convert ICD-9 via GEM
+
+# ── Synthetic Generation (OpenAI) ─────────────────────
+synthetic:
+  model: "gpt-4o-mini"
+  temperature: 0.8
+  max_tokens: 2048
+  batch_size: 10  # Examples per API call
+  max_workers: 20  # Concurrent API call threads
+
+  # Rate limiting
+  rate_limit:
+    requests_per_minute: 500
+    tokens_per_minute: 200000
+    max_retries: 5
+    base_backoff_seconds: 2
+
+  # Allocation tiers (examples per ICD-10 code)
+  allocation:
+    tier_1:
+      label: "High-frequency HCCs"
+      examples_per_code: 10
+    tier_2:
+      label: "Medium-frequency HCCs"
+      examples_per_code: 10
+    tier_3:
+      label: "Low-frequency HCCs"
+      examples_per_code: 10
+      boost_minimum: 10
+    multilabel_per_hcc: 15
+    negative_ratio: 0.15
+    max_codes_per_hcc: 50  # Cap codes per HCC group (0 = no cap); reduces API calls for large groups
+
+  # Note style distribution per batch
+  style_distribution:
+    assessment: 0.35
+    soap: 0.30
+    discharge: 0.20
+    chart_note: 0.15
+
+# ── Validation ─────────────────────────────────────────
+validation:
+  min_text_length: 20
+  max_text_length: 500
+  min_meat_elements: 2  # For positive examples
+  dedup_similarity_threshold: 0.85
+  min_quality_score: 0.5
+
+# ── Assembly ───────────────────────────────────────────
+assembly:
+  split_ratios:
+    train: 0.80
+    val: 0.10
+    test: 0.10
+  max_hcc_share: 0.05  # No single HCC > 5% of total
+  min_examples_per_code: 10
+  target_negative_pct: 0.18  # 15-20% range
+  target_multilabel_pct: 0.27  # 25-30% range
+  mimic_to_test_only: true  # Real data reserved for test benchmarking

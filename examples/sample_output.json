@@ -1,0 +1,555 @@
+{
+  "icd_layer": {
+    "supported_icd10": [
+      {
+        "code": "E13630",
+        "description": "Type 2 diabetes mellitus with other specified complication",
+        "supported": true,
+        "evidence_spans": [
+          {
+            "start": 284,
+            "end": 344,
+            "text": "type 2 diabetes mellitus with chronic kidney disease stage 3",
+            "section": "HISTORY OF PRESENT ILLNESS"
+          },
+          {
+            "start": 787,
+            "end": 837,
+            "text": "Type 2 diabetes mellitus with diabetic nephropathy",
+            "section": "PAST MEDICAL HISTORY"
+          },
+          {
+            "start": 2154,
+            "end": 2223,
+            "text": "Type 2 diabetes mellitus with diabetic nephropathy, poorly controlled",
+            "section": "ASSESSMENT AND PLAN"
+          }
+        ],
+        "context": {
+          "negated": false,
+          "historical": true,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [
+            "HbA1c 9.2%"
+          ],
+          "evaluate": [
+            "poorly controlled blood sugars",
+            "diabetic nephropathy"
+          ],
+          "assess": [
+            "poorly controlled"
+          ],
+          "treat": [
+            "increase insulin glargine",
+            "add lispro sliding scale"
+          ]
+        },
+        "specificity_choice": {
+          "chosen_over": [
+            "E11.9"
+          ],
+          "why": "Diabetic nephropathy is a specified complication."
+        },
+        "confidence": 0.95,
+        "exclusion_reason": null
+      },
+      {
+        "code": "E103542",
+        "description": "Type 1 diabetes mellitus with diabetic nephropathy",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "The patient has type 2 diabetes, not type 1, as documented in the note."
+      },
+      {
+        "code": "E133293",
+        "description": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy with macular edema",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "There is no mention of diabetic retinopathy or macular edema in the note."
+      },
+      {
+        "code": "E08610",
+        "description": "Other specified diabetes mellitus with diabetic nephropathy",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "The note specifies type 2 diabetes, not 'other specified' diabetes."
+      },
+      {
+        "code": "E133211",
+        "description": "Other specified diabetes mellitus with diabetic nephropathy",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "The note specifies type 2 diabetes, not 'other specified' diabetes."
+      },
+      {
+        "code": "E083219",
+        "description": "Diabetes due to underlying condition with diabetic nephropathy",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "The diabetes is type 2, not due to an underlying condition as per the note."
+      },
+      {
+        "code": "E1036",
+        "description": "Type 1 diabetes mellitus with other specified complication",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "The patient has type 2 diabetes, not type 1, as documented in the note."
+      },
+      {
+        "code": "E133312",
+        "description": "Other specified diabetes mellitus with moderate nonproliferative diabetic retinopathy without macular edema",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "There is no mention of diabetic retinopathy in the note."
+      },
+      {
+        "code": "E083549",
+        "description": "Diabetes due to underlying condition with severe nonproliferative diabetic retinopathy with macular edema",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "There is no mention of diabetic retinopathy or macular edema in the note."
+      },
+      {
+        "code": "E083592",
+        "description": "Diabetes due to underlying condition with proliferative diabetic retinopathy with macular edema",
+        "supported": false,
+        "evidence_spans": [],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat": {
+          "monitor": [],
+          "evaluate": [],
+          "assess": [],
+          "treat": []
+        },
+        "specificity_choice": {
+          "chosen_over": [],
+          "why": ""
+        },
+        "confidence": 0.0,
+        "exclusion_reason": "There is no mention of diabetic retinopathy or macular edema in the note."
+      }
+    ]
+  },
+  "hcc_layer": {
+    "hcc_candidates_from_ml": [
+      {
+        "hcc": "HCC37",
+        "score": 0.5
+      },
+      {
+        "hcc": "HCC38",
+        "score": 0.5
+      },
+      {
+        "hcc": "HCC85",
+        "score": 0.5
+      },
+      {
+        "hcc": "HCC96",
+        "score": 0.5
+      },
+      {
+        "hcc": "HCC222",
+        "score": 0.5
+      },
+      {
+        "hcc": "HCC223",
+        "score": 0.5
+      },
+      {
+        "hcc": "HCC329",
+        "score": 0.5
+      }
+    ],
+    "supported_hccs_raw": [
+      {
+        "hcc": "HCC37",
+        "supported": true,
+        "supporting_icd10": [
+          "E13630"
+        ],
+        "evidence_spans": [
+          {
+            "start": 284,
+            "end": 344,
+            "text": "type 2 diabetes mellitus with chronic kidney disease stage 3",
+            "section": "HISTORY OF PRESENT ILLNESS"
+          },
+          {
+            "start": 787,
+            "end": 837,
+            "text": "Type 2 diabetes mellitus with diabetic nephropathy",
+            "section": "PAST MEDICAL HISTORY"
+          },
+          {
+            "start": 2154,
+            "end": 2223,
+            "text": "Type 2 diabetes mellitus with diabetic nephropathy, poorly controlled",
+            "section": "ASSESSMENT AND PLAN"
+          }
+        ],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat_summary": {
+          "monitor": [
+            "HbA1c 9.2%"
+          ],
+          "evaluate": [
+            "poorly controlled blood sugars",
+            "diabetic nephropathy"
+          ],
+          "assess": [
+            "poorly controlled"
+          ],
+          "treat": [
+            "increase insulin glargine",
+            "add lispro sliding scale"
+          ]
+        },
+        "confidence": 0.95,
+        "audit_risk": "low"
+      }
+    ],
+    "payable_hccs_final": [
+      {
+        "hcc": "HCC37",
+        "supported": true,
+        "supporting_icd10": [
+          "E13630"
+        ],
+        "evidence_spans": [
+          {
+            "start": 284,
+            "end": 344,
+            "text": "type 2 diabetes mellitus with chronic kidney disease stage 3",
+            "section": "HISTORY OF PRESENT ILLNESS"
+          },
+          {
+            "start": 787,
+            "end": 837,
+            "text": "Type 2 diabetes mellitus with diabetic nephropathy",
+            "section": "PAST MEDICAL HISTORY"
+          },
+          {
+            "start": 2154,
+            "end": 2223,
+            "text": "Type 2 diabetes mellitus with diabetic nephropathy, poorly controlled",
+            "section": "ASSESSMENT AND PLAN"
+          }
+        ],
+        "context": {
+          "negated": false,
+          "historical": false,
+          "hypothetical": false,
+          "family": false,
+          "uncertain": false
+        },
+        "meat_summary": {
+          "monitor": [
+            "HbA1c 9.2%"
+          ],
+          "evaluate": [
+            "poorly controlled blood sugars",
+            "diabetic nephropathy"
+          ],
+          "assess": [
+            "poorly controlled"
+          ],
+          "treat": [
+            "increase insulin glargine",
+            "add lispro sliding scale"
+          ]
+        },
+        "confidence": 0.95,
+        "audit_risk": "low"
+      }
+    ],
+    "hierarchy_explanations": []
+  },
+  "mapping_layer": {
+    "cms_version": "PY2026_V28",
+    "icd_to_hcc_links": [
+      {
+        "icd10": "E13630",
+        "hcc": "HCC37",
+        "source": "cms"
+      }
+    ]
+  },
+  "raf_layer": {
+    "coeff_source": "cms",
+    "raf_supported_raw": 0.166,
+    "raf_payable_final": 0.166
+  },
+  "hedis_layer": {
+    "measures": [
+      {
+        "measure_id": "HEDIS_BCS",
+        "status": "not_met",
+        "evidence": [],
+        "required_elements": {
+          "numerator": [
+            "Mammogram performed",
+            "Evidence of mammogram documented in clinical note"
+          ],
+          "denominator": [
+            "Female patients",
+            "Patient age 50-74 years"
+          ],
+          "exclusions": [
+            "Bilateral mastectomy"
+          ]
+        },
+        "confidence": 0.6
+      },
+      {
+        "measure_id": "HEDIS_CDC_A1C",
+        "status": "met",
+        "evidence": [
+          {
+            "start": 1492,
+            "end": 1497,
+            "text": "al deficits\n\nLABORATORY DATA:\nHbA1c: 9.2% (up from 8.1% three months ago)\nBNP: 1850 p",
+            "section": "lab_results"
+          },
+          {
+            "start": 2229,
+            "end": 2234,
+            "text": "pathy, poorly controlled\n   - HbA1c 9.2%, indicating worsening glycemic control\n   -",
+            "section": "lab_results"
+          },
+          {
+            "start": 1494,
+            "end": 1497,
+            "text": "deficits\n\nLABORATORY DATA:\nHbA1c: 9.2% (up from 8.1% three months ago)\nBNP: 1850 p",
+            "section": "lab_results"
+          },
+          {
+            "start": 2231,
+            "end": 2234,
+            "text": "thy, poorly controlled\n   - HbA1c 9.2%, indicating worsening glycemic control\n   -",
+            "section": "lab_results"
+          }
+        ],
+        "required_elements": {
+          "numerator": [
+            "HbA1c laboratory test performed",
+            "HbA1c lab result documented in note"
+          ],
+          "denominator": [
+            "Diabetes mellitus diagnosis (Type 1 or Type 2)",
+            "Patient age 18-75 years"
+          ],
+          "exclusions": []
+        },
+        "confidence": 0.9
+      },
+      {
+        "measure_id": "HEDIS_CDC_EYE",
+        "status": "not_met",
+        "evidence": [],
+        "required_elements": {
+          "numerator": [
+            "Retinal or dilated eye exam by eye care professional",
+            "Evidence of eye exam documented in clinical note"
+          ],
+          "denominator": [
+            "Diabetes mellitus diagnosis (Type 1 or Type 2)",
+            "Patient age 18-75 years"
+          ],
+          "exclusions": []
+        },
+        "confidence": 0.6
+      },
+      {
+        "measure_id": "HEDIS_COL",
+        "status": "not_met",
+        "evidence": [],
+        "required_elements": {
+          "numerator": [
+            "Colonoscopy, FIT/FOBT, sigmoidoscopy, or CT colonography",
+            "Evidence of colorectal screening documented in note"
+          ],
+          "denominator": [
+            "Patient age 45-75 years"
+          ],
+          "exclusions": [
+            "History of colorectal cancer or total colectomy"
+          ]
+        },
+        "confidence": 0.6
+      }
+    ]
+  },
+  "audit_pack": {
+    "evidence_validity_rate": 0.1,
+    "unsupported_reason_counts": {
+      "The patient has type 2 diabetes, not type 1, as documented in the note.": 2,
+      "There is no mention of diabetic retinopathy or macular edema in the note.": 3,
+      "The note specifies type 2 diabetes, not 'other specified' diabetes.": 2,
+      "The diabetes is type 2, not due to an underlying condition as per the note.": 1,
+      "There is no mention of diabetic retinopathy in the note.": 1
+    },
+    "high_risk_flags": [],
+    "notes": "structured only, no hallucinated claims"
+  }
+}

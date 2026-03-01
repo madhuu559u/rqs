@@ -1,0 +1,87 @@
+DISCHARGE SUMMARY
+
+Patient: John Doe, 67-year-old male
+Admission Date: 2024-01-15
+Discharge Date: 2024-01-22
+
+CHIEF COMPLAINT:
+Shortness of breath, lower extremity edema, and poorly controlled blood sugars.
+
+HISTORY OF PRESENT ILLNESS:
+Mr. Doe is a 67-year-old male with a history of type 2 diabetes mellitus with chronic kidney disease stage 3, congestive heart failure with reduced ejection fraction (EF 35%), and chronic obstructive pulmonary disease who presented with worsening dyspnea over the past 5 days. The patient reports increasing bilateral lower extremity edema and a 10-pound weight gain over 2 weeks. His blood sugars have been running in the 250-350 range despite being on insulin glargine 40 units at bedtime and metformin 1000mg twice daily.
+
+PAST MEDICAL HISTORY:
+1. Type 2 diabetes mellitus with diabetic nephropathy
+2. Congestive heart failure, EF 35%, NYHA Class III
+3. Chronic kidney disease, stage 3 (GFR 38 mL/min)
+4. COPD, GOLD stage 2
+5. Hypertension
+6. Hyperlipidemia
+7. History of colon cancer, status post colectomy 2018, no recurrence
+8. Family history of coronary artery disease (father had MI at age 55)
+
+PHYSICAL EXAMINATION:
+Vitals: BP 158/92, HR 88, RR 22, SpO2 91% on room air, Temp 98.6F
+General: Alert, oriented, mild respiratory distress
+Cardiac: S3 gallop, JVP elevated to 12cm
+Lungs: Bibasilar crackles, decreased breath sounds bilaterally
+Extremities: 3+ pitting edema bilateral lower extremities
+Neuro: Intact, no focal deficits
+
+LABORATORY DATA:
+HbA1c: 9.2% (up from 8.1% three months ago)
+BNP: 1850 pg/mL
+Creatinine: 2.1 mg/dL (baseline 1.8)
+GFR: 32 mL/min (decreased from 38)
+Potassium: 5.2 mEq/L
+Glucose: 312 mg/dL
+Total cholesterol: 245 mg/dL
+LDL: 165 mg/dL
+Urinalysis: 2+ protein
+
+ASSESSMENT AND PLAN:
+
+1. Acute on chronic systolic heart failure exacerbation (NYHA Class III, EF 35%)
+   - IV furosemide 40mg BID, monitor daily weights and I/Os
+   - Continue carvedilol 12.5mg BID and lisinopril 20mg daily
+   - Echocardiogram shows EF 35%, moderate mitral regurgitation
+   - Cardiology consulted, recommend titrating heart failure medications
+   - BNP trending down from 1850 to 1200 after diuresis
+
+2. Type 2 diabetes mellitus with diabetic nephropathy, poorly controlled
+   - HbA1c 9.2%, indicating worsening glycemic control
+   - Increase insulin glargine to 50 units at bedtime
+   - Add lispro sliding scale coverage
+   - Endocrinology consulted for insulin pump evaluation
+   - Diabetic educator visit scheduled
+   - Monitor renal function given CKD progression
+
+3. Chronic kidney disease, stage 3b (GFR now 32, previously 38)
+   - Creatinine elevated at 2.1, up from baseline 1.8
+   - Likely cardiorenal syndrome in setting of heart failure exacerbation
+   - Nephrology following, recommend renal-dose medication adjustments
+   - Monitor potassium closely given hyperkalemia at 5.2
+   - 2+ proteinuria consistent with diabetic nephropathy
+
+4. COPD, stable
+   - Continue tiotropium and albuterol PRN
+   - SpO2 91% likely multifactorial (CHF + COPD)
+   - No acute exacerbation
+
+5. Hypertension, not at goal
+   - BP 158/92, target <130/80 given diabetes and CKD
+   - Continue current medications, may need adjustment after diuresis
+
+DISCHARGE MEDICATIONS:
+1. Furosemide 40mg PO BID
+2. Carvedilol 12.5mg PO BID
+3. Lisinopril 20mg PO daily
+4. Insulin glargine 50 units SC at bedtime
+5. Metformin 1000mg PO BID
+6. Atorvastatin 40mg PO at bedtime
+7. Tiotropium 18mcg inhaled daily
+8. Albuterol 90mcg PRN
+
+FOLLOW-UP:
+Cardiology in 1 week, Endocrinology in 2 weeks, Nephrology in 2 weeks, PCP in 1 week.
+Daily weight monitoring, call if weight gain >3 lbs in 24 hours.

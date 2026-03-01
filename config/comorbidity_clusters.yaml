@@ -1,0 +1,87 @@
+# ════════════════════════════════════════════════════════
+# Comorbidity Clusters — Realistic disease co-occurrence patterns
+# Used to drive multi-label synthetic example generation
+# ════════════════════════════════════════════════════════
+
+clusters:
+  metabolic_syndrome:
+    description: "T2DM + Hyperlipidemia + HTN + Obesity + CKD"
+    codes:
+      - "E11.*"   # Type 2 diabetes
+      - "E78.*"   # Hyperlipidemia
+      - "I10"     # Essential hypertension
+      - "E66.*"   # Obesity
+      - "N18.*"   # Chronic kidney disease
+    prevalence: high
+    notes: "Most common RA cluster in Medicare population"
+
+  cardiac_complex:
+    description: "CHF + AFib + CAD + COPD"
+    codes:
+      - "I50.*"   # Heart failure
+      - "I48.*"   # Atrial fibrillation
+      - "I25.*"   # Chronic ischemic heart disease
+      - "J44.*"   # COPD
+    prevalence: high
+    notes: "Frequent in elderly, high RAF impact"
+
+  renal_cascade:
+    description: "CKD Stage 4-5 + Anemia + Hyperparathyroidism"
+    codes:
+      - "N18.4"   # CKD Stage 4
+      - "N18.5"   # CKD Stage 5
+      - "D63.1"   # Anemia in CKD
+      - "E21.1"   # Secondary hyperparathyroidism
+      - "N25.81"  # Secondary hyperparathyroidism of renal origin
+    prevalence: medium
+    notes: "Progressive renal disease with classic complications"
+
+  behavioral_health:
+    description: "Depression + Chronic Pain + Substance use"
+    codes:
+      - "F33.*"   # Major depressive disorder, recurrent
+      - "G89.*"   # Chronic pain
+      - "F11.*"   # Opioid use disorder
+      - "F10.*"   # Alcohol use disorder
+    prevalence: medium
+    notes: "Often co-occurs, frequently under-documented"
+
+  neurological:
+    description: "Dementia + Parkinson's + Stroke + Epilepsy"
+    codes:
+      - "G30.*"   # Alzheimer's disease
+      - "G20"     # Parkinson's disease
+      - "I63.*"   # Cerebral infarction
+      - "G40.*"   # Epilepsy
+    prevalence: medium
+    notes: "Neurodegenerative and cerebrovascular cluster"
+
+  respiratory:
+    description: "COPD + Lung CA + Pulmonary HTN + Fibrosis"
+    codes:
+      - "J44.*"   # COPD
+      - "C34.*"   # Lung cancer
+      - "I27.*"   # Pulmonary heart disease / pulmonary HTN
+      - "J84.*"   # Interstitial pulmonary diseases
+    prevalence: medium
+    notes: "Respiratory disease cascade"
+
+  hepatic:
+    description: "Liver disease + Cirrhosis + Portal HTN + Varices"
+    codes:
+      - "K70.*"   # Alcoholic liver disease
+      - "K74.*"   # Fibrosis and cirrhosis of liver
+      - "K76.6"   # Portal hypertension
+      - "I85.*"   # Esophageal varices
+    prevalence: low
+    notes: "Advanced liver disease progression"
+
+  hematologic_oncologic:
+    description: "Leukemia + MDS + Aplastic anemia + Myeloma"
+    codes:
+      - "C91.*"   # Lymphoid leukemia
+      - "D46.*"   # Myelodysplastic syndromes
+      - "D61.*"   # Aplastic anemia
+      - "C90.*"   # Multiple myeloma
+    prevalence: low
+    notes: "Hematologic malignancy cluster"
